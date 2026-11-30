@@ -1,154 +1,211 @@
 [
     {
         "experiment": "exp_000",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=?, radii_factor=1.0",
-        "no. symbols": 6,
-        "run time": "00:18:42",
-        "success rate": 0,
-        "learning drop": 0.006061
+        "parameter": "default",
+        "no. symbols": 16,
+        "run time": "00:18:17",
+        "success rate": 0.0,
+        "exp success rate": 0.7,
+        "unexpected successes": 451,
+        "brain updates": 46,
+        "learning slope": 0.4
     },
     {
         "experiment": "exp_001",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=5",
-        "no. symbols": 6,
-        "run time": "00:22:21",
-        "success rate": 0,
-        "learning drop": 0.187879
+        "parameter": "max_nodes=5",
+        "no. symbols": 7,
+        "run time": "00:18:34",
+        "success rate": 0.0,
+        "exp success rate": 0.76,
+        "unexpected successes": 442,
+        "brain updates": 45,
+        "learning slope": -3.8
     },
     {
         "experiment": "exp_002",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=5",
-        "no. symbols": 9,
-        "run time": "00:25:50",
-        "success rate": 0,
-        "learning drop": -0.060606
+        "parameter": "max_nodes=45",
+        "no. symbols": 16,
+        "run time": "00:20:55",
+        "success rate": 0.0,
+        "exp success rate": 0.74,
+        "unexpected successes": 479,
+        "brain updates": 49,
+        "learning slope": 2.3
     },
     {
         "experiment": "exp_003",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=10",
-        "no. symbols": 10,
-        "run time": "00:24:21",
-        "success rate": 0,
-        "learning drop": -0.018182
+        "parameter": "precision=0.5",
+        "no. symbols": 12,
+        "run time": "00:19:25",
+        "success rate": 0.0,
+        "exp success rate": 0.74,
+        "unexpected successes": 449,
+        "brain updates": 46,
+        "learning slope": -6.6
     },
     {
         "experiment": "exp_004",
-        "parameter": "precision=0.5, min_nodes_in_symbol=2, max_nodes_in_symbol=30",
-        "no. symbols": 8,
-        "run time": "00:23:54",
-        "success rate": 0,
-        "learning drop": 0.090909
+        "parameter": "precision=1.0",
+        "no. symbols": 20,
+        "run time": "00:19:23",
+        "success rate": 0.0,
+        "exp success rate": 0.79,
+        "unexpected successes": 496,
+        "brain updates": 51,
+        "learning slope": 3.0
     },
     {
         "experiment": "exp_005",
-        "parameter": "precision=1.0, min_nodes_in_symbol=2, max_nodes_in_symbol=?",
-        "no. symbols": 14,
-        "run time": "00:24:49",
-        "success rate": 0,
-        "learning drop": 0.060606
+        "parameter": "n_test_points=100",
+        "no. symbols": 15,
+        "run time": "00:18:24",
+        "success rate": 0.0,
+        "exp success rate": 0.72,
+        "unexpected successes": 452,
+        "brain updates": 46,
+        "learning slope": 3.0
     },
     {
         "experiment": "exp_006",
-        "parameter": "n_test_points=100, min_nodes_in_symbol=2, max_nodes_in_symbol=?",
-        "no. symbols": 11,
-        "run time": "00:22:50",
-        "success rate": 0,
-        "learning drop": -0.090909
+        "parameter": "n_test_points=1000",
+        "no. symbols": 18,
+        "run time": "00:19:27",
+        "success rate": 0.0,
+        "exp success rate": 0.79,
+        "unexpected successes": 494,
+        "brain updates": 50,
+        "learning slope": 0.9
     },
     {
         "experiment": "exp_007",
-        "parameter": "n_test_points=1000, min_nodes_in_symbol=2, max_nodes_in_symbol=?",
-        "no. symbols": 8,
-        "run time": "00:19:11",
-        "success rate": 0,
-        "learning drop": -0.024242
+        "parameter": "min_nodes=0",
+        "no. symbols": 17,
+        "run time": "00:18:14",
+        "success rate": 0.0,
+        "exp success rate": 0.71,
+        "unexpected successes": 461,
+        "brain updates": 47,
+        "learning slope": -5.2
     },
     {
         "experiment": "exp_008",
-        "parameter": "min_nodes_in_symbol=0, max_nodes_in_symbol=?",
-        "no. symbols": 88,
-        "run time": "00:18:45",
-        "success rate": 0,
-        "learning drop": -0.078788
+        "parameter": "min_nodes=15",
+        "no. symbols": 0,
+        "run time": "00:18:34",
+        "success rate": 0.0,
+        "exp success rate": 0.78,
+        "unexpected successes": 499,
+        "brain updates": 50,
+        "learning slope": -2.1
     },
     {
         "experiment": "exp_009",
-        "parameter": "min_nodes_in_symbol=None, max_nodes_in_symbol=?",
-        "no. symbols": 33,
-        "run time": "00:20:37",
-        "success rate": 0,
-        "learning drop": -0.042424
+        "parameter": "base_radius=0.1",
+        "no. symbols": 15,
+        "run time": "00:19:08",
+        "success rate": 0.0,
+        "exp success rate": 0.71,
+        "unexpected successes": 449,
+        "brain updates": 46,
+        "learning slope": 2.0
     },
     {
         "experiment": "exp_010",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=?, base_radius=0.1",
-        "no. symbols": 11,
-        "run time": "00:18:54",
-        "success rate": 0,
-        "learning drop": 0.10303
+        "parameter": "base_radius=0.5",
+        "no. symbols": 14,
+        "run time": "00:19:11",
+        "success rate": 0.0,
+        "exp success rate": 0.75,
+        "unexpected successes": 458,
+        "brain updates": 46,
+        "learning slope": -2.6
     },
     {
         "experiment": "exp_011",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=?, base_radius=0.5",
-        "no. symbols": 11,
-        "run time": "00:18:06",
-        "success rate": 0,
-        "learning drop": 0.072727
+        "parameter": "max_radius=1.0",
+        "no. symbols": 13,
+        "run time": "00:18:55",
+        "success rate": 0.0,
+        "exp success rate": 0.76,
+        "unexpected successes": 488,
+        "brain updates": 50,
+        "learning slope": -1.5
     },
     {
         "experiment": "exp_012",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=?, max_radius=1.0",
-        "no. symbols": 12,
-        "run time": "00:17:05",
-        "success rate": 0,
-        "learning drop": 0.145455
+        "parameter": "max_radius=16.0",
+        "no. symbols": 15,
+        "run time": "00:17:34",
+        "success rate": 0.0,
+        "exp success rate": 0.69,
+        "unexpected successes": 440,
+        "brain updates": 45,
+        "learning slope": 0.7
     },
     {
         "experiment": "exp_013",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=?, max_radius=16.0",
-        "no. symbols": 14,
-        "run time": "00:17:12",
-        "success rate": 0,
-        "learning drop": 0.024242
+        "parameter": "max_edge_age=1",
+        "no. symbols": 12,
+        "run time": "00:18:45",
+        "success rate": 0.0,
+        "exp success rate": 0.77,
+        "unexpected successes": 495,
+        "brain updates": 51,
+        "learning slope": 1.8
     },
     {
         "experiment": "exp_014",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=?, max_edge_age=1",
-        "no. symbols": 5,
-        "run time": "00:18:56",
-        "success rate": 0,
-        "learning drop": -0.151515
+        "parameter": "max_edge_age=50",
+        "no. symbols": 17,
+        "run time": "00:18:28",
+        "success rate": 0.0,
+        "exp success rate": 0.77,
+        "unexpected successes": 482,
+        "brain updates": 49,
+        "learning slope": -7.2
     },
     {
         "experiment": "exp_015",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=?, max_edge_age=50",
-        "no. symbols": 14,
-        "run time": "00:21:06",
-        "success rate": 0,
-        "learning drop": -0.181818
+        "parameter": "lambda_step=1",
+        "no. symbols": 18,
+        "run time": "00:19:35",
+        "success rate": 0.0,
+        "exp success rate": 0.75,
+        "unexpected successes": 478,
+        "brain updates": 49,
+        "learning slope": -0.6
     },
     {
         "experiment": "exp_016",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=?, lambda_step=1",
-        "no. symbols": 10,
-        "run time": "00:19:24",
-        "success rate": 0,
-        "learning drop": 0.133333
+        "parameter": "lambda_step=20",
+        "no. symbols": 9,
+        "run time": "00:19:05",
+        "success rate": 0.0,
+        "exp success rate": 0.76,
+        "unexpected successes": 467,
+        "brain updates": 48,
+        "learning slope": -3.9
     },
     {
         "experiment": "exp_017",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=?, lambda_step=20",
-        "no. symbols": 7,
-        "run time": "00:21:39",
-        "success rate": 0,
-        "learning drop": -0.078788
+        "parameter": "radii_factor=0.5",
+        "no. symbols": 17,
+        "run time": "00:18:49",
+        "success rate": 0.0,
+        "exp success rate": 0.76,
+        "unexpected successes": 490,
+        "brain updates": 50,
+        "learning slope": -0.1
     },
     {
         "experiment": "exp_018",
-        "parameter": "min_nodes_in_symbol=2, max_nodes_in_symbol=?, radii_factor=0.5",
-        "no. symbols": 16,
-        "run time": "00:19:38",
-        "success rate": 0,
-        "learning drop": 0.066667
+        "parameter": "radii_factor=1.0",
+        "no. symbols": 13,
+        "run time": "00:19:08",
+        "success rate": 0.0,
+        "exp success rate": 0.75,
+        "unexpected successes": 469,
+        "brain updates": 48,
+        "learning slope": 2.0
     }
 ]

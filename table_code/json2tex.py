@@ -66,7 +66,7 @@ def format_cell(key, value, highlight=None):
   return escaped
 
 
-def convert_json_to_tex(json_filepath):
+def convert_json_to_tex(json_filepath, columns=None):
   json_path = Path(json_filepath)
   tex_path = json_path.with_suffix(".tex")
 
@@ -83,8 +83,8 @@ def convert_json_to_tex(json_filepath):
   if not rows:
     raise ValueError("JSON data is empty.")
 
-  # Keys excluding the first column (ID)
-  keys = list(rows[0].keys())[1:]
+  # Use provided columns list, or default to all keys except the first (ID)
+  keys = columns if columns is not None else list(rows[0].keys())[1:]
 
   # Pre-compute min and max per column
   col_extrema = {}
@@ -119,4 +119,11 @@ def convert_json_to_tex(json_filepath):
       out.write(" & ".join(cells) + " \\\\\n\\addlinespace\n")
 
 
-convert_json_to_tex("table_code/experiments_summary.json")
+columns = [
+    "parameter",
+    "no. symbols",
+    "run time",
+    "success rate",
+    "learning slope",
+]  # Replace with exact JSON keys
+convert_json_to_tex("table_code/experiments_summary.json", columns)
