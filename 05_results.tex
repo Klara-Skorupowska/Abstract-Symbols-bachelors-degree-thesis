@@ -3,7 +3,7 @@
 The main goal of the experiments on the described framework is to learn symbols that represent a given environment in terms that are functional for a given robot. Appendix~\ref{app:symbols} holds all learned symbols for a chosen set of hyperparameters.
 
 \subsection{Training}
-The main training was performed on a default set of hyperparameters, which are shown in table \ref{tab:hyperparam}. The training was performed for 15 epochs, each epoch consisting of 1000 runs. If the model had accomplish 75\% success rate between epochs, the early stop would be triggered. It did not happen.The training took 5h 06' 10", and the final success rate was 0\%. The final number of learned symbols was 24. The learning slope was \(-0.0004\)~/~100~executions, which indicates that the learning process is progressively slowing down. 
+The main training was performed on a default set of hyperparameters, which are shown in table \ref{tab:hyperparam}. The training was performed for 15 epochs, each epoch consisting of 1000 runs. If the model had accomplished 75\% success rate between epochs, the early stop would be triggered. It did not happen. The training took 5h 06' 10", and the final success rate was 0\%. The final number of learned symbols was 24. The learning slope was \(-0.0004\)~/~100~executions, which indicates that the learning process is progressively slowing down. 
 
 Figure \ref{fig:kde} shows the distribution of execution modes (EXPLORE vs. PLAN) and the rate of newly collected samples across the 15 training epochs, along with the continuous kernel density estimate (KDE) and the ordinary least squares (OLS) learning trend.
 
@@ -14,27 +14,40 @@ Figure \ref{fig:kde} shows the distribution of execution modes (EXPLORE vs. PLAN
     \label{fig:kde}
 \end{figure}
 
-Figure \ref{fig:no_symb} draws a trejectory of total number of symbols per epoch. This illustrate that the learning process \todo{\dots}.
+Figure \ref{fig:no_symb} draws a trajectory of total number of symbols per epoch. This illustrates that the learning process adapts to novel information from the environment. In first two epochs (ep0, ep1), the number of symbols matches the number of predicates needed (6 skills, precondition and effect in each). This means that collected experience do not enable partitioning yet. Then, as the robot explores the environment, the partitioning changes with changes in predicates. Epoch 15. (ep15) is test-only epoch thus the number of symbols do not change.
 
-\todo{PASTE THE PICTURE} \label{fig:no_symb}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.85\textheight, keepaspectratio]{pictures/symbol_count_trajectory.png}
+    \caption{The trajectory of total number of symbols per epoch. Continuous learning leads to changing number of symbols with discovery of novel sensory inputs.} 
+    \label{fig:no_symb}
+\end{figure}
 
-Figure \ref{fig:skillXsymb} maps learnt smbols with preconditions and effects of skills. \todo{\dots}.
+Figure \ref{fig:skillXsymb} maps learnt symbols with preconditions and effects of skills. This matrix shows how the symbols are reused. If symbol appear only in precondition not the effect of any skill, the PDDL solver cannot generate a plan. The figure shows week points of the symbol partitioning and their mapping. On figure \ref{fig:graph} the same concept is presented in a form of a transition graph between skills. This figure shows for which skills the learning was too short and not enough experiences where collected.  
 
-\todo{PASTE THE PICTURE} \label{fig:skillXsymb}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.85\textheight, keepaspectratio]{pictures/symbol_skill_matrix.png}
+    \caption{Symbol-Skill interaction matrix. This matrix shows reusability of learned symbols, and weak points. For example, S0 is not produced by any skill, yet it is needed to finish the task. This indicates that the problem lies either in partitioning or the number of executions of final skills. If a symbol appears both in precondition and effect, the problem lies in the symbol abstraction algorithm.} 
+    \label{fig:skillXsymb}
+\end{figure}
 
-Figure \ref{fig:graph} presents a transition graph between skills base on their preconditions and effect. \todo{\dots}.
-
-\todo{PASTE THE PICTURE} \label{fig:graph}
-
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.85\textheight, keepaspectratio]{pictures/skill_causal_graph.png}
+    \caption{Possible transitions between skills based on the symbols present in effect of preceding skill and preconditions of the following one. The thickness and weight of the arrows correspond to the fraction of symbols from the precondition present in the effect. The full coverage is not necessary as executing more than one skill may be necessary for enabling a skill. A self loop shows that a skill do not change the symbol pointing to a problem with symbol abstraction.} 
+    \label{fig:graph}
+\end{figure}
 
 \subsection{Experiments}
 
 Experiments explored the influence of hyperparameters on learnt symbols. The hyperparameters affect the symbols as well as the learning process. Table \ref{tab:experiments} shows the results of varying one parameter while keeping the rest at their default values (table \ref{tab:hyperparam}). For each tested hyperparameter, the lower and higher value was selected.
 
-Each new experiment recalculates the symbols, and go through 100 trials on a pre-learnt brain with default hyperparameters. A trial starts in randomly selected place in the room~1 (fig. \ref{fig:sim:arena}). The starting points are common for all the experiments. Next, the robot tries executing a plan given by Supervisor. This plan has all skills in intended order. The robot adds to buffer only unexpected outcomes: success that happened while the preconditions were not met, or success wchich led to new effects. Then, updates the symbols with data from buffer. Each experiment is concluded with 10 tests. Each test starts in room~1, then \textit{main-loop} is executed. The starting points in tests are different for each experiment. 
+Each new experiment recalculates the symbols, and go through 100 trials on a pre-learnt brain with default hyperparameters. A trial starts in randomly selected place in the room~1 (fig. \ref{fig:sim:arena}). Those starting points are common for all the experiments. Next, the robot tries executing a plan given by the Supervisor. This plan has all skills in intended order. The robot adds to buffer only unexpected outcomes: success that happened while the preconditions were not met, or success which led to new effects. Then, updates the symbols with data from buffer. Each experiment is concluded with 10 tests. Each test starts in room~1, then \textit{main-loop} is executed. The starting points in tests are different for each experiment. Appendix \ref{app:experiments} contains the training figures: transition graph and skill-symbol matrix, for each experiment.
 
 \begin{xltabular}{\textwidth}{@{} 
-    >{\raggedright\arraybackslash\hsize=1.8\hsize}X 
+    >{\centering\arraybackslash\hsize=0.5\hsize}X 
+    >{\raggedright\arraybackslash\hsize=1.3\hsize}X 
     >{\centering\arraybackslash\hsize=0.7\hsize}X 
     >{\centering\arraybackslash\hsize=0.8\hsize}X 
     >{\centering\arraybackslash\hsize=0.7\hsize}X 
@@ -53,6 +66,7 @@ Each new experiment recalculates the symbols, and go through 100 trials on a pre
     } \label{tab:experiments} \\
     % --- 1. Header on the FIRST page ---
     \toprule
+    \textbf{index} & 
     \textbf{Varied Parameter} & 
     \textbf{Symbols}\newline {\small (total)} & 
     \textbf{Run Time}\newline {\small [HH:MM:SS]} & 
@@ -64,6 +78,7 @@ Each new experiment recalculates the symbols, and go through 100 trials on a pre
     % --- 2. Repeated header on SUBSEQUENT pages ---
     \multicolumn{5}{@{}l}{\small\textit{Table \thetable\ continued from previous page}} \\
     \toprule
+    \textbf{index} & 
     \textbf{Varied Parameter} & 
     \textbf{Symbols}\newline {\small (total)} & 
     \textbf{Run Time}\newline {\small [HH:MM:SS]} & 
@@ -87,19 +102,21 @@ Each new experiment recalculates the symbols, and go through 100 trials on a pre
 
 \end{xltabular}
 
+\todo{Data in table =/= data on graphs...} Look at the summary generator.
+
 \subsection{Symbols}
 \subsubsection*{Perception of the Robot}
-For visualising perception of the robot, I composed a pannel showing a matrix of receptive fields, matrix of percieved colors, and LIDARS values in reference to the robots body. Figure \ref{fig:percept} shows the robots perception during the task. The speed of wheels is shown on live sensimotor monitor but is not included in perceptual state, and is not present in symbols.
+For visualizing perception of the robot, I composed a panel showing a matrix of receptive fields, matrix of perceived colors, and LIDARS values in reference to the robots body. Figure \ref{fig:percept} shows the perception of the robot during the task. The speed of wheels is shown on live sensorimotor monitor but is not included in perceptual state, and is not present in symbols.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\textwidth, height=0.85\textheight, keepaspectratio]{pictures/perceptionlive.png}
-    \caption{An live view on the perception of the robot. (1) LIDARS in reference to the robot's body; (2) the velocity set on wheels (not included in robot's perceptual state); (3) the receptive fields from ganglion cells; (4) the colors matrix from cone cells.} 
+    \caption{A live view on the perception of the robot. (1) LIDARS in reference to the robot's body; (2) the velocity set on wheels (not included in robot's perceptual state); (3) the receptive fields from the ganglion cells; (4) the matrix displaying colors from the cone cells.} 
     \label{fig:percept}
 \end{figure}
 
-\subsubsection*{Symbol Visualisation}
-The visualisation of the symbols is directly derived from visualisation of sensimotor space. There are two types of visualisation: iconic and categorical. The iconic representation of the symbols visualise values for the central node of the symbol, as shown on figure \ref{fig:icon}. The central node is chosen as the prototype node closest (in Euclidean distance) to the centroid of all nodes belonging to the symbol. The categorical representation of the symbols filters out the instable dimentions leaving only invariant characteristics of the symbol, as shown on figure \ref{fig:category}. The variant dimentions are filtered out by computing the central quantile interval corresponding to the required precision threshold and discarding dimensions whose quantile span exceeds twice the allowed variance tolerance. For the remaining invariant dimensions, each modality visualises both central tendency and spread using the interquartile range (IQR): LIDAR rays display the $Q_{25}$ to $Q_{75}$ range alongside the median, retinal ganglion cells scale their inner fill size inversely with the activation IQR, and cone cells display the median hue while marking high chromatic or RGB spread with a corner notch.
+\subsubsection*{Symbol Visualization}
+The visualization of the symbols is directly derived from visualization of sensorimotor space. There are two types of visualization: iconic and categorical. The iconic representation of the symbols visualize values for the central node of the symbol, as shown on figure \ref{fig:icon}. The central node is chosen as the prototype node closest (in Euclidean distance) to the centroid of all nodes belonging to the symbol. The categorical representation of the symbols filters out the instable dimensions leaving only invariant characteristics of the symbol, as shown on figure \ref{fig:category}. The variant dimensions are filtered out by computing the central quantile interval corresponding to the required precision threshold and discarding dimensions whose quantile span exceeds twice the allowed variance tolerance. For the remaining invariant dimensions, each modality visualizes both central tendency and spread using the interquartile range (IQR): LIDAR rays display the $Q_{25}$ to $Q_{75}$ range alongside the median, retinal ganglion cells scale their inner fill size inversely with the activation IQR, and cone cells display the median hue while marking high chromatic or RGB spread with a corner notch.
 
 \begin{figure}[htbp]
     \centering

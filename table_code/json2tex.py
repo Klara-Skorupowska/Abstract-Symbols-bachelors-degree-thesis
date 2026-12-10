@@ -151,6 +151,7 @@ def convert_json_to_tex(
 
 if __name__ == "__main__":
   columns = [
+      "experiment",
       "parameter",
       "no. symbols",
       "run time",

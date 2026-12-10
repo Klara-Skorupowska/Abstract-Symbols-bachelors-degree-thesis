@@ -1,0 +1,26 @@
+\section{Symbolic representations.} \label{app:experiments}
+
+% --- Helper Functions ---
+\newcommand{\experimentFigure}[1]{%
+  % #1: Symbol number (e.g. 1, 2, ...)
+  \begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.95\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{pictures/symbols/sym_#1_icon.png}
+      \caption{Iconic representation}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.95\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{pictures/symbols/sym_#1_category.png}
+      \caption{Categorical representation}
+    \end{subfigure}
+    \caption{Symbol #1 visual representation. Two types of visualising learnt symbol: iconic and categorical.}
+  \end{figure}
+}
+
+\foreach \nr in {0,...,100} {
+    \IfFileExists{pictures/symbols/sym_\nr_icon.png}{%
+        \experimentFigure{\nr}%
+    }{}
+}

@@ -6,15 +6,15 @@ This way the simulation keeps the realism of a robot operating within the real e
 Each module is run in separate thread, mimicking the ROS nodes.
 Modules communicate through the bus,  using services and broadcasting.  \\
 Simulation module generate the environment and control physics. 
-Supervisor module has the knowledge about the simulation an the robot. It knows absolute position of the robot in the room as well as currently executed skill.\\
+Supervisor module has the knowledge about the simulation and the robot. It knows absolute position of the robot in the room as well as currently executed skill.\\
 Agent module has implementations of operating logic, abstracting symbols, updating predicates, and low-level skills. \\
-\checkthis{Is it ok, or neccessary, to add this?}
+\checkthis{Is it ok, or necessary, to add this?}
 This chapter provides an overview of the system architecture and the methods employed in the implementation. The full source code repository is available online \parencite{skorupowska_symbols}.
 
 \subsection{Environment}
 A robot is a simplified version of e-Puck 2, shown on figure \ref{fig:sim:robot}). It resembles its shape and have the same set of sensors and actuators. 
 
-The actuators are two differential wheels, which enables the robot to move non-holonomically. The sensors are: 8 LIDARs with range from 0 to 10 cm and a RGB camera with matrix of \(120 \times 160\) pixels.
+The actuators are two differential wheels, which enables the robot to move non-holonomically. The sensors are: 8 LIDARs with range from 0 to 10 cm and an RGB camera with matrix of \(120 \times 160\) pixels.
 
 \begin{figure}[htbp]
     \centering
@@ -36,16 +36,16 @@ The characteristics of the arena enable the robot to navigate between the rooms.
 \end{figure}
 
 \subsection{Supervisor}
-The \textit{Supervisor} module updates the data for data visualisation and answers questions asked by the robot through the bus. This is the implementation of a supervision within the learning. 
+The \textit{Supervisor} module updates the data for data visualization and answers questions asked by the robot through the bus. This is the implementation of a supervision within the learning. 
 
 The supervisor has knowledge beyond perception of the robot and can modulate both the environment and the robot. 
 The main task of a supervisor in the learning process is checking if a skill was executed successfully. 
 This is, in some sense, similar to what is being learned, but it is formulated in terms of the outsider. The outsider can have different sensors or simply different point of reference. For example, the supervisor knows in which room the robot is, the robot does not. If a skill demands being in a second room, supervisor checks this condition and the agent learns to represent it in its own perceptual space as seeing the color blue.
 
 \subsection{The task}
-Emergence of symbols is task-specific as symbols depends on skills available in skillset and the goal. In this implementaion the task is trivial for a human: find a yellow post in two room arena. As can be seen on figure \ref{fig:sim:arena}, the arena is very simple. This implementation test the framework on utmost simple setting.
+Emergence of symbols is task-specific as symbols depends on skills available in skill set and the goal. In this implementation the task is trivial for a human: find a yellow post in two room arena. As can be seen on figure \ref{fig:sim:arena}, the arena is very simple. This implementation test the framework on utmost simple setting.
 
-Table \ref{tab:skills} shows the skills in skillset, as well as their limitations known by the Supervisor. Zones considered by Supervisor are shown on figure \ref{fig:sim:zones}. Besides shown limitations, each skill has an obstacle avoidance mechanism.
+Table \ref{tab:skills} shows the skills in skill set, as well as their limitations known by the Supervisor. Zones considered by Supervisor are shown on figure \ref{fig:sim:zones}. Besides shown limitations, each skill has an obstacle avoidance mechanism.
 \begin{table}[htbp]
     \centering
     \caption{Overview of learned skills, their descriptions, and initial and final conditions checked by the Supervisor.}
@@ -63,13 +63,13 @@ Table \ref{tab:skills} shows the skills in skillset, as well as their limitation
             \midrule
             \texttt{find\_door} & rotating until green is in the center of vision & none & facing the door \\
             \midrule
-            \texttt{approach\_door} & aproaching the green object while keeping it centered; stops within given distance & facing the door & facing the door, at given distance \\
+            \texttt{approach\_door} & approaching the green object while keeping it centered; stops within given distance & facing the door & facing the door, at given distance \\
             \midrule
             \texttt{open\_door} & going through the door by pushing them open, stops by leaving a door zone & facing the door, within a door zone & outside a door zone, in the second room \\
             \midrule
             \texttt{find\_goal} & rotating until yellow is in the center of vision & none & facing the goal \\
             \midrule
-            \texttt{approach\_goal} & aproaching the yellow object while keeping it centered; stops within given distance & facing the goal, in the second room & facing the goal, at given distance, within a goal zone \\
+            \texttt{approach\_goal} & approaching the yellow object while keeping it centered; stops within given distance & facing the goal, in the second room & facing the goal, at given distance, within a goal zone \\
             \midrule
             \texttt{finish} & none & in a goal zone, facing the goal & none \\
             \bottomrule
@@ -88,7 +88,7 @@ Table \ref{tab:skills} shows the skills in skillset, as well as their limitation
 This module contains the main logic loop, predicates architecture and low-level skills implementations.
 
 \subsubsection*{Predicates Architecture}
-Symbols and predicates are saved as GNG objects in a \textit{Brain} structure. Overflow of the buffer collecting data triggers a brain update, as shown on figure \ref{fig:brainupdate}. Each \textit{experience} ($Exp^{A_i}_k$) leads to updating both predicates ($P^{A_i}_{init}$ and $P^{A_i}_{eff}$) following standard GNG implementation \parencite{fritzke1994gng}. A variable \textit{updated skills} collects all skills $A_i$ that occured in a buffer. Then, the symbols for skills in \textit{updated skills} are recalculated ($Q^{A_i}_{init}$ and $Q^{A_i}_{eff}$). Next, all symbols are re-partitioned into disjoint sets ($Q_j$). Finally, the new domain PDDL file is generated, as it directly describes how skills interact with an environment represented by current symbols.
+Symbols and predicates are saved as GNG objects in a \textit{Brain} structure. Overflow of the buffer collecting data triggers a brain update, as shown on figure \ref{fig:brainupdate}. Each \textit{experience} ($Exp^{A_i}_k$) leads to updating both predicates ($P^{A_i}_{init}$ and $P^{A_i}_{eff}$) following standard GNG implementation \parencite{fritzke1994gng}. A variable \textit{updated skills} collects all skills $A_i$ that occurred in a buffer. Then, the symbols for skills in \textit{updated skills} are recalculated ($Q^{A_i}_{init}$ and $Q^{A_i}_{eff}$). Next, all symbols are re-partitioned into disjoint sets ($Q_j$). Finally, the new domain PDDL file is generated, as it directly describes how skills interact with an environment represented by current symbols.
 
 \begin{figure}[htbp]
     \centering
@@ -101,7 +101,7 @@ Symbols and predicates are saved as GNG objects in a \textit{Brain} structure. O
 \end{figure}
 
 \subsubsection*{Hyperparameters}
-Learning process is dicated by hyperparameters of GNG and symbol abstracting process. Table \ref{tab:hyperparam} presents them and briefly describes their influence on resulting symbols. Each hyperparameter affect level of generalization of the symbols, computational time, and adaptations to dynamic environment. The default values for them were chosen arbitrary based on a problem dimentionality, the learning method and a given environment.
+Learning process is dictated by hyperparameters of GNG and symbol abstracting process. Table \ref{tab:hyperparam} presents them and briefly describes their influence on resulting symbols. Each hyperparameter affect level of generalization of the symbols, computational time, and adaptations to dynamic environment. The default values for them were chosen arbitrary based on a problem dimentionality, the learning method and a given environment.
 
 \begin{xltabular}{\textwidth}{@{} l l X @{}}
     % --- 1. Header on the FIRST page ---
@@ -150,9 +150,9 @@ Learning process is dicated by hyperparameters of GNG and symbol abstracting pro
 \end{xltabular}
 
 \subsubsection*{Visual Preprocessing}
-The separation between agent and the simulation is reinforced by using virtual actuators and sensors. Each virtual element communicate through the bus with its real counterpart. This way it is possible to move the logic from simulation to real robot without the need to decouple the two.
+The separation between agent and the simulation is reinforced by using virtual actuators and sensors. Each virtual element communicates through the bus with its real counterpart. This way it is possible to move the logic from simulation to real robot without the need to decouple the two.
 
-The preprocessing described in chapter \ref{chapter:idea:visuals} is done within virtual sensors. The flow of this process is shown on figure \ref{fig:flow_preprocess}. A virtual camera sensor recives an RGB pixel matrix (160x120) from real camera sensor. Then, the matrix is partitioned into 20x20 cell grid with 10x10 center. For each cell normalized mean RGB and center-surround contrast is extracted. The activation for on/off-center cells is based on global threshold from previous frame. Finally, the global threshold  is updated, and encoded vector returned. 
+The preprocessing described in chapter \ref{chapter:idea:visuals} is done within virtual sensors. The flow of this process is shown on figure \ref{fig:flow_preprocess}. A virtual camera sensor receives an RGB pixel matrix (160x120) from real camera sensor. Then, the matrix is partitioned into 20x20 cell grid with 10x10 center. For each cell normalized mean RGB and center-surround contrast is extracted. The activation for on/off-center cells is based on global threshold from previous frame. Finally, the global threshold  is updated, and encoded vector returned. 
 
 \begin{figure}[htbp]
     \centering
@@ -165,10 +165,10 @@ The preprocessing described in chapter \ref{chapter:idea:visuals} is done within
 \end{figure}
 
 \subsubsection*{Low-level Skills}
-This implementation uses mannually coded skills. The skillset is described in table \ref{tab:skills}. Each skill execution returns a boolean value marking its success or failure. Skills use virtual sensors and actuators to avoid blurring the wall between the agent and the simulation, and enable moving the code into a real robot. Communication with the Supervisor is conducted within the skill execution in order to evaluate its outcome.
+This implementation uses manually coded skills. The skill set is described in table \ref{tab:skills}. Each skill execution returns a boolean value marking its success or failure. Skills use virtual sensors and actuators to avoid blurring the wall between the agent and the simulation, and enable moving the code into a real robot. Communication with the Supervisor is conducted within the skill execution in order to evaluate its outcome.
 
 \subsubsection*{PDDL files} 
-Main goal for this project is symbol abstracting, yet to show their utility they are used in a planning task. Task is solved using Pyperplan Solver \parencite{alkhazraji2020pyperplan}. The domain file is generated after updating symbols. The problem file is generated each time the robot needs a plan. Listings \ref{lst:pddl:domain} and \ref{lst:pddl:problem} show examples of those files. As can be seen, the planner sees an environment in terms of generated symbols and given skillset.
+Main goal for this project is symbol abstracting, yet to show their utility they are used in a planning task. Task is solved using Pyperplan Solver \parencite{alkhazraji2020pyperplan}. The domain file is generated after updating symbols. The problem file is generated each time the robot needs a plan. Listings \ref{lst:pddl:domain} and \ref{lst:pddl:problem} show examples of those files. As can be seen, the planner sees an environment in terms of generated symbols and given skill set.
 \begin{lstlisting}[caption={Domain definition in PDDL}, label={lst:pddl:domain}]
 (define (domain robot_domain)
   (:requirements :strips)
