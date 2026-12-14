@@ -5,45 +5,47 @@ The main goal of the experiments on the described framework is to learn symbols 
 \subsection{Training}
 The main training was performed on a default set of hyperparameters, which are shown in table \ref{tab:hyperparam}. The training was performed for 15 epochs, each epoch consisting of 1000 runs. If the model had accomplished 75\% success rate between epochs, the early stop would be triggered. It did not happen. The training took 5h 06' 10", and the final success rate was 0\%. The final number of learned symbols was 24. The learning slope was \(-0.0004\)~/~100~executions, which indicates that the learning process is progressively slowing down. 
 
-Figure \ref{fig:kde} shows the distribution of execution modes (EXPLORE vs. PLAN) and the rate of newly collected samples across the 15 training epochs, along with the continuous kernel density estimate (KDE) and the ordinary least squares (OLS) learning trend.
+Figure \ref{fig:kde} shows the distribution of execution modes (EXPLORE vs. PLAN) and the rate of newly collected samples across the 15 training epochs, along with the continuous kernel density estimate (KDE) and the ordinary least squares (OLS) learning trend. The figure present the source and frequency of updating predicates. The learning trend shows a decrease in the amount of collected data across subsequent epochs, as the model encounters fewer unexpected experiences.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth, height=0.85\textheight, keepaspectratio]{pictures/log_mode_distribution.png}
-    \caption{Distribution of execution modes and data collection across all the training epochs. \textbf{Top:} Per-epoch stacked bar chart of executions, realized within PLAN or EXPLORE mode, overlaid with the number of collected samples per epoch (blue line). \textbf{Bottom:} Continuous kernel density estimate (KDE, green curve, bandwidth = 100 executions) of the collection rate per 100 executions alongside the raw OLS linear regression trend (black line), illustrating the gradual decrease in sample collection over time. This decrease indicates that the robot is progressively learning and encountering fewer unexpected outcomes.} 
+    \includegraphics[width=\textwidth, keepaspectratio]{pictures/log_mode_distribution.png}
+    \caption{Distribution of execution modes and data collection across all the training epochs. \textbf{Top:} Per-epoch stacked bar chart of executions, realized within PLAN or EXPLORE, overlaid with the number of collected samples per epoch (blue line). \textbf{Bottom:} Continuous kernel density estimate (KDE, green curve, bandwidth = 100 executions) of the collection rate per 100 executions alongside the raw OLS linear regression trend (black line), illustrating the gradual decrease in sample collection over time.} 
     \label{fig:kde}
 \end{figure}
 
-Figure \ref{fig:no_symb} draws a trajectory of total number of symbols per epoch. This illustrates that the learning process adapts to novel information from the environment. In first two epochs (ep0, ep1), the number of symbols matches the number of predicates needed (6 skills, precondition and effect in each). This means that collected experience do not enable partitioning yet. Then, as the robot explores the environment, the partitioning changes with changes in predicates. Epoch 15. (ep15) is test-only epoch thus the number of symbols do not change.
+Figure \ref{fig:no_symb} shows the trajectory of the total number of symbols per epoch. The number of symbols does not grow monotonically, which illustrates that the learning process adapts to novel information from the environment. In the first two epochs (ep0, ep1), the number of symbols matches the minimum number of predicates needed (6 skills, each with a precondition and an effect). This suggests that the collected experiences do not yet enable partitioning. Then, as the robot explores the environment, the partitioning emerges and evolve as the predicates change. Epoch 15 (ep15*) is a test-only epoch; thus, the number of symbols does not change.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth, height=0.85\textheight, keepaspectratio]{pictures/symbol_count_trajectory.png}
+    \includegraphics[width=\textwidth, keepaspectratio]{pictures/symbol_count_trajectory.png}
     \caption{The trajectory of total number of symbols per epoch. Continuous learning leads to changing number of symbols with discovery of novel sensory inputs.} 
     \label{fig:no_symb}
 \end{figure}
 
-Figure \ref{fig:skillXsymb} maps learnt symbols with preconditions and effects of skills. This matrix shows how the symbols are reused. If symbol appear only in precondition not the effect of any skill, the PDDL solver cannot generate a plan. The figure shows week points of the symbol partitioning and their mapping. On figure \ref{fig:graph} the same concept is presented in a form of a transition graph between skills. This figure shows for which skills the learning was too short and not enough experiences where collected.  
+Figure \ref{fig:skillXsymb} maps learned symbols to the preconditions and effects of the skills. The matrix shows how the symbols are reused. If a symbol appears only in the preconditions and not in the effects of any skill, the PDDL solver cannot generate a plan. Thus, the figure reveals weak points in the symbol partitioning and its mapping. Figure \ref{fig:graph} presents a transitional causal graph between skills. This figure shows how symbols from the effect of one skill interact with precondition of another. This may indicate which skills need more data. Even though both figures are based on the same data, Figure \ref{fig:skillXsymb} focuses on the symbols, whereas Figure \ref{fig:graph} focuses on the skills. This facilitates drawing conclusions.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth, height=0.85\textheight, keepaspectratio]{pictures/symbol_skill_matrix.png}
-    \caption{Symbol-Skill interaction matrix. This matrix shows reusability of learned symbols, and weak points. For example, S0 is not produced by any skill, yet it is needed to finish the task. This indicates that the problem lies either in partitioning or the number of executions of final skills. If a symbol appears both in precondition and effect, the problem lies in the symbol abstraction algorithm.} 
+    \includegraphics[width=\textwidth, keepaspectratio]{pictures/symbol_skill_matrix.png}
+    \caption{Symbol-Skill interaction matrix. This matrix shows reusability of learned symbols, and weak points of symbols. For example, S0 is not produced by any skill, yet it is needed to finish the task. This indicates that the problem lies either in partitioning or the number of executions of some final skills. If the predicate is too small, the symbol may not yet be abstracted properly. If a symbol appears both in precondition and effect, the problem could be in the symbol abstraction algorithm.} 
     \label{fig:skillXsymb}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth, height=0.85\textheight, keepaspectratio]{pictures/skill_causal_graph.png}
-    \caption{Possible transitions between skills based on the symbols present in effect of preceding skill and preconditions of the following one. The thickness and weight of the arrows correspond to the fraction of symbols from the precondition present in the effect. The full coverage is not necessary as executing more than one skill may be necessary for enabling a skill. A self loop shows that a skill do not change the symbol pointing to a problem with symbol abstraction.} 
+    \includegraphics[width=\textwidth, keepaspectratio]{pictures/skill_causal_graph.png}
+    \caption{Causal transitions between skills. This graph is based on the symbols present in the effect of a preceding skill and the precondition of a subsequent one. The figure shows five types of edges between nodes: \textbf{[1]} forward edges, which are used in planning (node color, directed to the right); \textbf{[2]} backward edges, which can be used in planning during non-standard trials (node color, directed to the left); \textbf{[3]} self-loops, which should not be present, as they may indicate a problem with the abstraction algorithm (node color, loop); \textbf{[4]} empty forward edges, which represent unused symbols in an effect (node color, empty circle); and \textbf{[5]} missing forward edges, which show unfulfilled preconditions (gray, solid circle), pointing to insufficient learning. The causal graph for a perfect model would contain only forward and backward edges, yet to reach the goal a path through nodes without any missing forward edges is sufficient. This model is unable to solve a task.}
     \label{fig:graph}
 \end{figure}
 
 \subsection{Experiments}
 
-Experiments explored the influence of hyperparameters on learnt symbols. The hyperparameters affect the symbols as well as the learning process. Table \ref{tab:experiments} shows the results of varying one parameter while keeping the rest at their default values (table \ref{tab:hyperparam}). For each tested hyperparameter, the lower and higher value was selected.
+The experiments explored the influence of hyperparameters on learned symbols, as the hyperparameters affect both the symbols and the learning process. Table \ref{tab:experiments} shows the results of varying one parameter at a time while keeping the rest at their default values. For each tested hyperparameter, both a lower and a higher value were selected, resulting in a total of 19 experiments including one with all default parameters.
 
-Each new experiment recalculates the symbols, and go through 100 trials on a pre-learnt brain with default hyperparameters. A trial starts in randomly selected place in the room~1 (fig. \ref{fig:sim:arena}). Those starting points are common for all the experiments. Next, the robot tries executing a plan given by the Supervisor. This plan has all skills in intended order. The robot adds to buffer only unexpected outcomes: success that happened while the preconditions were not met, or success which led to new effects. Then, updates the symbols with data from buffer. Each experiment is concluded with 10 tests. Each test starts in room~1, then \textit{main-loop} is executed. The starting points in tests are different for each experiment. Appendix \ref{app:experiments} contains the training figures: transition graph and skill-symbol matrix, for each experiment.
+Each new experiment recalculates the symbols and goes through 100 tries on a model pre-learned with default hyperparameters. A try starts at a randomly selected location in Room~1 (Fig. \ref{fig:sim:arena}). These starting points are identical across all experiments. Next, the robot attempts to execute a plan given by the Supervisor, which contains all skills in their intended order. The robot adds to the buffer only unexpected outcomes: a success that occurred while the preconditions were not met, or a success that led to new effects. It then updates the symbols with data from the buffer. Each experiment concludes with 10 tests, each starting in Room~1 before executing the \textit{main-loop}. The starting points in the tests are different for each experiment.
+
+Figure \ref{fig:exp00_exp10_matrices} compares the skill-symbol matrices obtained by the experiment with default hyperparameters and the one with a larger base radius (\text{exp\_010}). The tenth experiment spawns fewer symbols, but they are reused more frequently. Figure \ref{fig:exp00_exp10_graphs} shows causal graphs for the same experiments. The number of transitions in the tenth experiment is three times that of the default one. Appendix \ref{app:experiments} contains the training figures, the transition graph and skill-symbol matrix, for each experiment.
 
 \begin{xltabular}{\textwidth}{@{} 
     >{\centering\arraybackslash\hsize=0.5\hsize}X 
@@ -102,7 +104,44 @@ Each new experiment recalculates the symbols, and go through 100 trials on a pre
 
 \end{xltabular}
 
-\todo{Data in table =/= data on graphs...} Look at the summary generator.
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.95\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{pictures/experiments/exp_000/symbol_skill_matrix.png}
+        \caption{\texttt{exp\_00} - defaults}
+        \label{fig:exp00_matrix}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.95\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{pictures/experiments/exp_010/symbol_skill_matrix.png}
+        \caption{\texttt{exp\_10} - base\_radius = 0.5}
+        \label{fig:exp10_matrix}
+    \end{subfigure}
+    \caption{Symbol-Skill interaction matrices for experiments \texttt{exp\_00} and \texttt{exp\_10}. The tenth experiment has fewer symbols, but they are reused more frequently.}
+    \label{fig:exp00_exp10_matrices}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.95\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{pictures/experiments/exp_000/skill_causal_graph.png}
+        \caption{\texttt{exp\_00} - defaults}
+        \label{fig:exp00_graph}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.95\textwidth}
+        \centering
+        \includegraphics[width=\textwidth, height=0.85\textheight, keepaspectratio]{pictures/experiments/exp_010/skill_causal_graph.png}
+        \caption{\texttt{exp\_10} - base\_radius = 0.5}
+        \label{fig:exp10_graph}
+    \end{subfigure}
+    \caption{Causal graphs for experiments \texttt{exp\_00} and \texttt{exp\_10}. The tenth experiment has more edges between nodes and some nodes do not have any missing forward edges, but there is a self loop. In both cases the goal is unreachable.}
+    \label{fig:exp00_exp10_graphs}
+\end{figure}
+
 
 \subsection{Symbols}
 \subsubsection*{Perception of the Robot}

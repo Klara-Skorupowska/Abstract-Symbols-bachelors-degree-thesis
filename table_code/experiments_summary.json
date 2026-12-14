@@ -1,211 +1,784 @@
-[
-    {
-        "experiment": "exp_000",
-        "parameter": "default",
-        "no. symbols": 23,
-        "run time": "00:22:10",
-        "success rate": 0.0,
-        "exp success rate": 0.62,
-        "unexpected successes": 423,
-        "brain updates": 44,
-        "learning slope": -0.6
+{
+    "setup": {
+        "total_experiments": 19,
+        "experiments_dir": "logs\\EXPERIMENTS",
+        "default_hyperparameters": {
+            "precision": "0.8",
+            "n_test_points": "500",
+            "min_nodes": "2",
+            "max_nodes": "15",
+            "base_radius": "0.25",
+            "max_radius": "4.0",
+            "learning_rate_b": "0.25",
+            "learning_rate_n": "0.01",
+            "max_edge_age": "25",
+            "lambda_step": "10",
+            "alpha": "0.5",
+            "d": "0.995",
+            "radii_factor": "0.85"
+        },
+        "sweep_mode": "one_at_a_time",
+        "param_grid": {
+            "max_nodes": [
+                5,
+                45
+            ],
+            "precision": [
+                0.5,
+                1.0
+            ],
+            "n_test_points": [
+                100,
+                1000
+            ],
+            "min_nodes": [
+                0,
+                10
+            ],
+            "base_radius": [
+                0.1,
+                0.5
+            ],
+            "max_radius": [
+                1.0,
+                16.0
+            ],
+            "max_edge_age": [
+                1,
+                50
+            ],
+            "lambda_step": [
+                1,
+                20
+            ],
+            "radii_factor": [
+                0.5,
+                1.0
+            ]
+        },
+        "source_dir": "2026-11-30_13-28",
+        "n_tries": 100,
+        "tests_at_end": 10,
+        "plan": [
+            "find_door",
+            "approach_door",
+            "open_door",
+            "find_goal",
+            "approach_goal",
+            "finish"
+        ],
+        "start_positions": [
+            [
+                -0.38702493138039784,
+                0.05342767788845787,
+                0.05
+            ],
+            [
+                -0.3416079207146558,
+                0.061536114272717934,
+                0.05
+            ],
+            [
+                -0.4194704642166193,
+                0.17398304115775948,
+                0.05
+            ],
+            [
+                -0.38632143977074596,
+                -0.2009284198761809,
+                0.05
+            ],
+            [
+                -0.3235959406748542,
+                -0.13555232280807888,
+                0.05
+            ],
+            [
+                -0.33471156566285337,
+                0.15232542439564228,
+                0.05
+            ],
+            [
+                -0.40772422147916376,
+                -0.26697357190165927,
+                0.05
+            ],
+            [
+                -0.2629149299472554,
+                -0.23481727115518028,
+                0.05
+            ],
+            [
+                -0.41698158334690943,
+                0.43561361880639843,
+                0.05
+            ],
+            [
+                -0.437017676349434,
+                -0.027419640555294167,
+                0.05
+            ],
+            [
+                -0.3587303651437642,
+                0.2026671123136486,
+                0.05
+            ],
+            [
+                -0.3160009349606916,
+                0.25588441890225994,
+                0.05
+            ],
+            [
+                -0.37463058827440326,
+                0.12301107819418561,
+                0.05
+            ],
+            [
+                -0.30741936231170963,
+                0.4462507588598352,
+                0.05
+            ],
+            [
+                -0.2878655036987584,
+                0.013734783622872948,
+                0.05
+            ],
+            [
+                -0.3905283047858638,
+                0.2920508649717167,
+                0.05
+            ],
+            [
+                -0.441934312581959,
+                -0.16251849801710477,
+                0.05
+            ],
+            [
+                -0.40568981974180385,
+                -0.04361449455770833,
+                0.05
+            ],
+            [
+                -0.293575706409568,
+                -0.32058225733051915,
+                0.05
+            ],
+            [
+                -0.41068081766945375,
+                -0.27073921402050527,
+                0.05
+            ],
+            [
+                -0.3354315176824045,
+                -0.3948195773908383,
+                0.05
+            ],
+            [
+                -0.3849751329070774,
+                0.10078659929692951,
+                0.05
+            ],
+            [
+                -0.3187171983989346,
+                0.10352524010106207,
+                0.05
+            ],
+            [
+                -0.33017652300049893,
+                -0.3516145214089679,
+                0.05
+            ],
+            [
+                -0.35865511771110475,
+                0.28698843690975046,
+                0.05
+            ],
+            [
+                -0.4293184956563237,
+                0.16106136128653253,
+                0.05
+            ],
+            [
+                -0.37564365533482863,
+                -0.35916003035684063,
+                0.05
+            ],
+            [
+                -0.25548386787276395,
+                0.3632169233687767,
+                0.05
+            ],
+            [
+                -0.43316070336483115,
+                0.07128435916948578,
+                0.05
+            ],
+            [
+                -0.37161892215186243,
+                -0.370264308952707,
+                0.05
+            ],
+            [
+                -0.27425936562344233,
+                -0.15755900292410357,
+                0.05
+            ],
+            [
+                -0.3046202796660815,
+                0.06144800302299708,
+                0.05
+            ],
+            [
+                -0.4244700988616712,
+                0.14402734080510043,
+                0.05
+            ],
+            [
+                -0.28488216163817626,
+                -0.278969218680558,
+                0.05
+            ],
+            [
+                -0.30866966430378395,
+                -0.3568189575185387,
+                0.05
+            ],
+            [
+                -0.43471828089918196,
+                -0.033949025997256355,
+                0.05
+            ],
+            [
+                -0.25248492005837136,
+                -0.3482918809388693,
+                0.05
+            ],
+            [
+                -0.3730658976403086,
+                0.16739365033795744,
+                0.05
+            ],
+            [
+                -0.3222520295720825,
+                -0.26340289990578236,
+                0.05
+            ],
+            [
+                -0.3398652495619516,
+                -0.4188240647039536,
+                0.05
+            ],
+            [
+                -0.3843031752526638,
+                0.007137040777312531,
+                0.05
+            ],
+            [
+                -0.4278865640312308,
+                -0.09712377817137613,
+                0.05
+            ],
+            [
+                -0.3203731828826958,
+                -0.4451167093830131,
+                0.05
+            ],
+            [
+                -0.4279258113461824,
+                0.2922501331039477,
+                0.05
+            ],
+            [
+                -0.34497638147201004,
+                -0.14929124431306917,
+                0.05
+            ],
+            [
+                -0.2711558429691158,
+                -0.08851919288261922,
+                0.05
+            ],
+            [
+                -0.38903536600943134,
+                -0.24621308765985797,
+                0.05
+            ],
+            [
+                -0.32340292284936434,
+                -0.39543335944482594,
+                0.05
+            ],
+            [
+                -0.27676387173631634,
+                -0.16038116968022192,
+                0.05
+            ],
+            [
+                -0.25246619752495514,
+                0.19668044869531182,
+                0.05
+            ],
+            [
+                -0.3605373071394788,
+                -0.1575232324468201,
+                0.05
+            ],
+            [
+                -0.4115043850254381,
+                0.20455652593231638,
+                0.05
+            ],
+            [
+                -0.3818915143959061,
+                0.19000965747508353,
+                0.05
+            ],
+            [
+                -0.30997608445653035,
+                -0.3622610343641597,
+                0.05
+            ],
+            [
+                -0.41687711722744025,
+                -0.036395255944751514,
+                0.05
+            ],
+            [
+                -0.3594321357856961,
+                -0.36751013841932656,
+                0.05
+            ],
+            [
+                -0.3021987324067624,
+                0.29212546298314174,
+                0.05
+            ],
+            [
+                -0.27161195443145003,
+                0.34603256117307163,
+                0.05
+            ],
+            [
+                -0.27517497754660986,
+                0.2790932615101574,
+                0.05
+            ],
+            [
+                -0.35182778586138785,
+                -0.26999466604597244,
+                0.05
+            ],
+            [
+                -0.4313257799945128,
+                -0.2632082859705053,
+                0.05
+            ],
+            [
+                -0.4201080273830272,
+                -0.0523863725253626,
+                0.05
+            ],
+            [
+                -0.2589960182295772,
+                -0.037202219858718244,
+                0.05
+            ],
+            [
+                -0.29233463759895684,
+                -0.02392362717352048,
+                0.05
+            ],
+            [
+                -0.29925771703513243,
+                0.17526909083651881,
+                0.05
+            ],
+            [
+                -0.44801894545018756,
+                -0.36101222058451193,
+                0.05
+            ],
+            [
+                -0.35203339568803993,
+                -0.09687841465304109,
+                0.05
+            ],
+            [
+                -0.4396334513232241,
+                0.092161231225316,
+                0.05
+            ],
+            [
+                -0.3540621695681023,
+                0.39138634483613305,
+                0.05
+            ],
+            [
+                -0.3101509371767043,
+                -0.03352678632176603,
+                0.05
+            ],
+            [
+                -0.28823950869358067,
+                0.12846728518604594,
+                0.05
+            ],
+            [
+                -0.2551180688232371,
+                0.1620135632911643,
+                0.05
+            ],
+            [
+                -0.3223771450035036,
+                -0.32956258001816136,
+                0.05
+            ],
+            [
+                -0.29157053272002703,
+                -0.12697153347182538,
+                0.05
+            ],
+            [
+                -0.31911391378504517,
+                0.16173851121893984,
+                0.05
+            ],
+            [
+                -0.2937081319969629,
+                0.4123016055332866,
+                0.05
+            ],
+            [
+                -0.26323941471987583,
+                0.4117313743056858,
+                0.05
+            ],
+            [
+                -0.39415749256713356,
+                -0.20064490433268106,
+                0.05
+            ],
+            [
+                -0.31310165025736864,
+                0.13531460403654721,
+                0.05
+            ],
+            [
+                -0.3451887330498133,
+                0.2714908886178788,
+                0.05
+            ],
+            [
+                -0.29061357563533624,
+                -0.43562263219599817,
+                0.05
+            ],
+            [
+                -0.4202668082428863,
+                0.319435583955147,
+                0.05
+            ],
+            [
+                -0.3179093036220199,
+                0.09234432400618936,
+                0.05
+            ],
+            [
+                -0.34021192689213614,
+                0.14352923378282417,
+                0.05
+            ],
+            [
+                -0.4189756787701717,
+                0.005925659801635674,
+                0.05
+            ],
+            [
+                -0.32461374986892044,
+                0.14267624749876912,
+                0.05
+            ],
+            [
+                -0.3120622263121141,
+                0.14070449438110338,
+                0.05
+            ],
+            [
+                -0.25488574791048574,
+                0.07740384915616744,
+                0.05
+            ],
+            [
+                -0.4424436851505484,
+                -0.05555190251012587,
+                0.05
+            ],
+            [
+                -0.4411765243009233,
+                0.007637075723504916,
+                0.05
+            ],
+            [
+                -0.39878355654040976,
+                -0.1664111340524414,
+                0.05
+            ],
+            [
+                -0.2749130685586849,
+                0.018179733446197777,
+                0.05
+            ],
+            [
+                -0.35279990252263094,
+                0.288943740565522,
+                0.05
+            ],
+            [
+                -0.25657144289090666,
+                0.3583342084913674,
+                0.05
+            ],
+            [
+                -0.27013599688921464,
+                0.2273738230461702,
+                0.05
+            ],
+            [
+                -0.36342376230187157,
+                0.02099826535508187,
+                0.05
+            ],
+            [
+                -0.26569744274861073,
+                0.3863779482531114,
+                0.05
+            ],
+            [
+                -0.26122345230112065,
+                -0.1728053714965756,
+                0.05
+            ],
+            [
+                -0.3894354156265836,
+                -0.2946347152481473,
+                0.05
+            ],
+            [
+                -0.4412921586533004,
+                0.3880557742957808,
+                0.05
+            ]
+        ]
     },
-    {
-        "experiment": "exp_001",
-        "parameter": "max_nodes=5",
-        "no. symbols": 22,
-        "run time": "00:21:28",
-        "success rate": 0.0,
-        "exp success rate": 0.77,
-        "unexpected successes": 479,
-        "brain updates": 49,
-        "learning slope": -1.8
-    },
-    {
-        "experiment": "exp_002",
-        "parameter": "max_nodes=45",
-        "no. symbols": 21,
-        "run time": "00:21:39",
-        "success rate": 0.0,
-        "exp success rate": 0.79,
-        "unexpected successes": 484,
-        "brain updates": 49,
-        "learning slope": 1.1
-    },
-    {
-        "experiment": "exp_003",
-        "parameter": "precision=0.5",
-        "no. symbols": 14,
-        "run time": "00:21:37",
-        "success rate": 0.0,
-        "exp success rate": 0.8,
-        "unexpected successes": 519,
-        "brain updates": 53,
-        "learning slope": -2.0
-    },
-    {
-        "experiment": "exp_004",
-        "parameter": "precision=1.0",
-        "no. symbols": 19,
-        "run time": "00:21:37",
-        "success rate": 0.0,
-        "exp success rate": 0.75,
-        "unexpected successes": 450,
-        "brain updates": 46,
-        "learning slope": 1.3
-    },
-    {
-        "experiment": "exp_005",
-        "parameter": "n_test_points=100",
-        "no. symbols": 14,
-        "run time": "00:20:18",
-        "success rate": 0.0,
-        "exp success rate": 0.72,
-        "unexpected successes": 457,
-        "brain updates": 47,
-        "learning slope": -3.8
-    },
-    {
-        "experiment": "exp_006",
-        "parameter": "n_test_points=1000",
-        "no. symbols": 21,
-        "run time": "00:22:49",
-        "success rate": 0.0,
-        "exp success rate": 0.66,
-        "unexpected successes": 437,
-        "brain updates": 45,
-        "learning slope": -2.0
-    },
-    {
-        "experiment": "exp_007",
-        "parameter": "min_nodes=0",
-        "no. symbols": 23,
-        "run time": "00:21:51",
-        "success rate": 0.0,
-        "exp success rate": 0.61,
-        "unexpected successes": 405,
-        "brain updates": 42,
-        "learning slope": 1.8
-    },
-    {
-        "experiment": "exp_008",
-        "parameter": "min_nodes=10",
-        "no. symbols": 6,
-        "run time": "00:21:25",
-        "success rate": 0.0,
-        "exp success rate": 0.71,
-        "unexpected successes": 471,
-        "brain updates": 48,
-        "learning slope": 1.0
-    },
-    {
-        "experiment": "exp_009",
-        "parameter": "base_radius=0.1",
-        "no. symbols": 19,
-        "run time": "00:21:30",
-        "success rate": 0.0,
-        "exp success rate": 0.79,
-        "unexpected successes": 484,
-        "brain updates": 49,
-        "learning slope": 0.8
-    },
-    {
-        "experiment": "exp_010",
-        "parameter": "base_radius=0.5",
-        "no. symbols": 22,
-        "run time": "00:21:34",
-        "success rate": 0.0,
-        "exp success rate": 0.62,
-        "unexpected successes": 410,
-        "brain updates": 42,
-        "learning slope": 1.8
-    },
-    {
-        "experiment": "exp_011",
-        "parameter": "max_radius=1.0",
-        "no. symbols": 14,
-        "run time": "00:21:49",
-        "success rate": 0.0,
-        "exp success rate": 0.76,
-        "unexpected successes": 477,
-        "brain updates": 49,
-        "learning slope": -0.1
-    },
-    {
-        "experiment": "exp_012",
-        "parameter": "max_radius=16.0",
-        "no. symbols": 17,
-        "run time": "00:19:52",
-        "success rate": 0.0,
-        "exp success rate": 0.79,
-        "unexpected successes": 481,
-        "brain updates": 49,
-        "learning slope": -2.1
-    },
-    {
-        "experiment": "exp_013",
-        "parameter": "max_edge_age=1",
-        "no. symbols": 21,
-        "run time": "00:18:59",
-        "success rate": 0.0,
-        "exp success rate": 0.73,
-        "unexpected successes": 456,
-        "brain updates": 47,
-        "learning slope": -1.8
-    },
-    {
-        "experiment": "exp_014",
-        "parameter": "max_edge_age=50",
-        "no. symbols": 17,
-        "run time": "00:20:43",
-        "success rate": 0.0,
-        "exp success rate": 0.73,
-        "unexpected successes": 462,
-        "brain updates": 48,
-        "learning slope": -0.4
-    },
-    {
-        "experiment": "exp_015",
-        "parameter": "lambda_step=1",
-        "no. symbols": 19,
-        "run time": "00:19:58",
-        "success rate": 0.0,
-        "exp success rate": 0.84,
-        "unexpected successes": 506,
-        "brain updates": 51,
-        "learning slope": -2.4
-    },
-    {
-        "experiment": "exp_016",
-        "parameter": "lambda_step=20",
-        "no. symbols": 19,
-        "run time": "00:20:23",
-        "success rate": 0.0,
-        "exp success rate": 0.74,
-        "unexpected successes": 462,
-        "brain updates": 47,
-        "learning slope": -2.9
-    },
-    {
-        "experiment": "exp_017",
-        "parameter": "radii_factor=0.5",
-        "no. symbols": 22,
-        "run time": "00:19:28",
-        "success rate": 0.0,
-        "exp success rate": 0.82,
-        "unexpected successes": 493,
-        "brain updates": 50,
-        "learning slope": -1.7
-    },
-    {
-        "experiment": "exp_018",
-        "parameter": "radii_factor=1.0",
-        "no. symbols": 22,
-        "run time": "00:18:59",
-        "success rate": 0.0,
-        "exp success rate": 0.76,
-        "unexpected successes": 463,
-        "brain updates": 47,
-        "learning slope": 1.1
-    }
-]
+    "experiments": [
+        {
+            "experiment": "exp_000",
+            "parameter": "default",
+            "no. symbols": 23,
+            "run time": "00:25:21",
+            "success rate": 0.0,
+            "exp success rate": 0.69,
+            "unexpected successes": 467,
+            "brain updates": 48,
+            "learning slope": -0.0102
+        },
+        {
+            "experiment": "exp_001",
+            "parameter": "max_nodes=5",
+            "no. symbols": 21,
+            "run time": "00:25:48",
+            "success rate": 0.0,
+            "exp success rate": 0.64,
+            "unexpected successes": 439,
+            "brain updates": 45,
+            "learning slope": -0.0162
+        },
+        {
+            "experiment": "exp_002",
+            "parameter": "max_nodes=45",
+            "no. symbols": 19,
+            "run time": "00:25:12",
+            "success rate": 0.0,
+            "exp success rate": 0.59,
+            "unexpected successes": 426,
+            "brain updates": 44,
+            "learning slope": -0.0029
+        },
+        {
+            "experiment": "exp_003",
+            "parameter": "precision=0.5",
+            "no. symbols": 14,
+            "run time": "00:25:10",
+            "success rate": 0.0,
+            "exp success rate": 0.76,
+            "unexpected successes": 494,
+            "brain updates": 50,
+            "learning slope": -0.0028
+        },
+        {
+            "experiment": "exp_004",
+            "parameter": "precision=1.0",
+            "no. symbols": 21,
+            "run time": "00:21:40",
+            "success rate": 0.0,
+            "exp success rate": 0.77,
+            "unexpected successes": 470,
+            "brain updates": 48,
+            "learning slope": -0.0111
+        },
+        {
+            "experiment": "exp_005",
+            "parameter": "n_test_points=100",
+            "no. symbols": 17,
+            "run time": "00:22:22",
+            "success rate": 0.0,
+            "exp success rate": 0.75,
+            "unexpected successes": 469,
+            "brain updates": 48,
+            "learning slope": -0.0075
+        },
+        {
+            "experiment": "exp_006",
+            "parameter": "n_test_points=1000",
+            "no. symbols": 16,
+            "run time": "00:23:41",
+            "success rate": 0.0,
+            "exp success rate": 0.76,
+            "unexpected successes": 467,
+            "brain updates": 48,
+            "learning slope": -0.0144
+        },
+        {
+            "experiment": "exp_007",
+            "parameter": "min_nodes=0",
+            "no. symbols": 21,
+            "run time": "00:22:06",
+            "success rate": 0.0,
+            "exp success rate": 0.78,
+            "unexpected successes": 484,
+            "brain updates": 49,
+            "learning slope": -0.0057
+        },
+        {
+            "experiment": "exp_008",
+            "parameter": "min_nodes=10",
+            "no. symbols": 6,
+            "run time": "00:21:53",
+            "success rate": 0.0,
+            "exp success rate": 0.78,
+            "unexpected successes": 489,
+            "brain updates": 50,
+            "learning slope": -0.0118
+        },
+        {
+            "experiment": "exp_009",
+            "parameter": "base_radius=0.1",
+            "no. symbols": 22,
+            "run time": "00:20:38",
+            "success rate": 0.0,
+            "exp success rate": 0.82,
+            "unexpected successes": 479,
+            "brain updates": 49,
+            "learning slope": -0.0077
+        },
+        {
+            "experiment": "exp_010",
+            "parameter": "base_radius=0.5",
+            "no. symbols": 20,
+            "run time": "00:21:32",
+            "success rate": 0.0,
+            "exp success rate": 0.77,
+            "unexpected successes": 460,
+            "brain updates": 47,
+            "learning slope": -0.0312
+        },
+        {
+            "experiment": "exp_011",
+            "parameter": "max_radius=1.0",
+            "no. symbols": 18,
+            "run time": "00:21:42",
+            "success rate": 0.0,
+            "exp success rate": 0.77,
+            "unexpected successes": 466,
+            "brain updates": 48,
+            "learning slope": 0.0029
+        },
+        {
+            "experiment": "exp_012",
+            "parameter": "max_radius=16.0",
+            "no. symbols": 15,
+            "run time": "00:20:34",
+            "success rate": 0.0,
+            "exp success rate": 0.76,
+            "unexpected successes": 466,
+            "brain updates": 47,
+            "learning slope": -0.0128
+        },
+        {
+            "experiment": "exp_013",
+            "parameter": "max_edge_age=1",
+            "no. symbols": 18,
+            "run time": "00:21:13",
+            "success rate": 0.0,
+            "exp success rate": 0.74,
+            "unexpected successes": 472,
+            "brain updates": 48,
+            "learning slope": 0.0075
+        },
+        {
+            "experiment": "exp_014",
+            "parameter": "max_edge_age=50",
+            "no. symbols": 19,
+            "run time": "00:21:01",
+            "success rate": 0.0,
+            "exp success rate": 0.76,
+            "unexpected successes": 462,
+            "brain updates": 47,
+            "learning slope": -0.0166
+        },
+        {
+            "experiment": "exp_015",
+            "parameter": "lambda_step=1",
+            "no. symbols": 18,
+            "run time": "00:21:08",
+            "success rate": 0.0,
+            "exp success rate": 0.77,
+            "unexpected successes": 474,
+            "brain updates": 48,
+            "learning slope": -0.0086
+        },
+        {
+            "experiment": "exp_016",
+            "parameter": "lambda_step=20",
+            "no. symbols": 20,
+            "run time": "00:20:25",
+            "success rate": 0.0,
+            "exp success rate": 0.75,
+            "unexpected successes": 462,
+            "brain updates": 47,
+            "learning slope": -0.014
+        },
+        {
+            "experiment": "exp_017",
+            "parameter": "radii_factor=0.5",
+            "no. symbols": 16,
+            "run time": "00:19:53",
+            "success rate": 0.0,
+            "exp success rate": 0.82,
+            "unexpected successes": 493,
+            "brain updates": 50,
+            "learning slope": -0.0059
+        },
+        {
+            "experiment": "exp_018",
+            "parameter": "radii_factor=1.0",
+            "no. symbols": 15,
+            "run time": "00:22:40",
+            "success rate": 0.0,
+            "exp success rate": 0.75,
+            "unexpected successes": 456,
+            "brain updates": 46,
+            "learning slope": -0.0205
+        }
+    ]
+}

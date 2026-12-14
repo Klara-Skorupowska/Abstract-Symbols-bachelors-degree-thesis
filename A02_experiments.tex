@@ -2,25 +2,31 @@
 
 % --- Helper Functions ---
 \newcommand{\experimentFigure}[1]{%
-  % #1: Symbol number (e.g. 1, 2, ...)
+  % #1: Zero-padded experiment number (e.g. 001, 010, 100)
+
   \begin{figure}[H]
-    \centering
-    \begin{subfigure}[b]{0.95\textwidth}
+    \begin{subfigure}[t]{0.95\textwidth}
       \centering
-      \includegraphics[width=\linewidth]{pictures/symbols/sym_#1_icon.png}
-      \caption{Iconic representation}
+      \includegraphics[width=\linewidth]{pictures/experiments/exp_#1/skill_causal_graph.png}
+      \caption{Causal Graph.} 
+      \label{fig:app_exp:causal#1}
     \end{subfigure}\hfill
-    \begin{subfigure}[b]{0.95\textwidth}
+    \begin{subfigure}[t]{0.95\textwidth}
       \centering
-      \includegraphics[width=\linewidth]{pictures/symbols/sym_#1_category.png}
-      \caption{Categorical representation}
+      \includegraphics[width=\linewidth]{pictures/experiments/exp_#1/symbol_skill_matrix.png}
+      \caption{Skill-Symbol Matrix.}
+       \label{fig:app_exp:matrix#1}
     \end{subfigure}
-    \caption{Symbol #1 visual representation. Two types of visualising learnt symbol: iconic and categorical.}
+    \caption{Mapping between symbols and skills in experiment \texttt{exp\_#1}. \ref{fig:app_exp:causal#1} focuses on transitions between skills and achiving the goal. \ref{fig:app_exp:matrix#1} aims the reusability of symbols.}
   \end{figure}
 }
 
-\foreach \nr in {0,...,100} {
-    \IfFileExists{pictures/symbols/sym_\nr_icon.png}{%
-        \experimentFigure{\nr}%
-    }{}
+\foreach \nr in {0,...,100} {%
+  % Pad \nr to 3 digits (0 -> 000, 1 -> 001, 10 -> 010, 100 -> 100)
+  \edef\paddednr{%
+    \ifnum\nr<10 00\else\ifnum\nr<100 0\fi\fi\nr%
+  }%
+  \IfFileExists{pictures/experiments/exp_\paddednr/skill_causal_graph.png}{%
+    \experimentFigure{\paddednr}%
+  }{}%
 }
