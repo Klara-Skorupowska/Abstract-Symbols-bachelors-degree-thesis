@@ -42,10 +42,10 @@ The supervisor has knowledge beyond perception of the robot and can modulate bot
 The main task of a supervisor in the learning process is checking if a skill was executed successfully. 
 This is, in some sense, similar to what is being learned, but it is formulated in terms of the outsider. The outsider can have different sensors or simply different point of reference. For example, the supervisor knows in which room the robot is, the robot does not. If a skill demands being in a second room, supervisor checks this condition and the agent learns to represent it in its own perceptual space as seeing the color blue.
 
-\subsection{The task}
+\subsection{Task}
 Emergence of symbols is task-specific as symbols depends on skills available in skill set and the goal. In this implementation the task is trivial for a human: find a yellow post in two room arena. As can be seen on figure \ref{fig:sim:arena}, the arena is very simple. This implementation test the framework on utmost simple setting.
 
-Table \ref{tab:skills} shows the skills in skill set, as well as their limitations known by the Supervisor. Zones considered by Supervisor are shown on figure \ref{fig:sim:zones}. Besides shown limitations, each skill has an obstacle avoidance mechanism.
+Table \ref{tab:skills} shows the skills in skill set, as well as their safety measures known by the Supervisor. Zones considered by Supervisor are shown on figure \ref{fig:sim:zones}. Besides shown limitations, each skill has a simple obstacle avoidance mechanism.
 \begin{table}[htbp]
     \centering
     \caption{Overview of learned skills, their descriptions, and initial and final conditions checked by the Supervisor.}

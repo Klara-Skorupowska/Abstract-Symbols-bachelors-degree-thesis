@@ -1,17 +1,27 @@
 % discussion
 \section{Discussion} \label{chapter:discussion}
-% skills set is extremely important;
-% there is a lot of supervising
-% hyperparameters is be or not to be, not just worst/better
-% the plan evaluation would be needed: 
-% A. if plan did not succeed there is some problem with overlapping method, exp. increase/decrease min_overlap_ratio for this pair; 
-% B. connect init and eff nodes; exlude both if next action has a problem ??? but then it should know the correct order a priori
-% for this to be more usefull, the sesnsors should be seperated, like distance and colors is two different GNGs -> could be accomplished by analisis of invariants in existing ones?
-% symbols accomplished, they look sensible, but its just the translation between supervisor and robot :(
-% it get stuck in the conners and has no way to escape.
+
+The main goal of this replication was to obtain symbols that functionally describe the environment for a robot during its task. The goal was partially achieved. The symbols emerged, and they formed functional flows, but they remain insufficient for full task completion. The conducted experiments enabled an analysis of the influence of hyperparameters on the learning process and the learned symbols. Furthermore, multiple training sessions revealed potential limitations in the abstraction algorithm and highlighted several promising directions for future development.
+
 \subsection{Framework Evaluation}
+
+\subsubsection*{Training}
+
+The learning process in training took $15,000$ runs in total, meaning that the robot attempted to solve the given task $15,000$ times. Most runs ended in exploration because the plan was not reachable (Fig.~\ref{fig:train_kde}). In the majority of cases, the robot did not change its perceptual state because the pre-programmed skills had built-in safety measures that halted exploration without executing any action. This is likely an underlying cause of the long training time and zero success rate. Sparse movements during exploration led to the creation of dense GNG predicates that covered only a fraction of the perceptual space before running out of available nodes. Increasing the maximum number of allowed nodes (\text{max\_nodes}) per predicate would likely cause overfitting within this localized area rather than producing a broader representation. These findings highlight that skill design strongly shapes the learning process and is critical to overall performance.
+
+The learning slope was negative, indicating that the learning process progressively slowed down as the number of unexpected outcomes dropped over time. However, this decrease is not monotonic, since changes in the symbols and their partitioning affect the unpredictability of a given execution (Fig.~\ref{fig:train_kde}). Although a slope of \(-0.0004\)~/~100~executions indicates slow convergence, it remains promising given the limitations of this project.
+
+The total symbol count trajectory shows a growing need for distinct symbols (Fig.~\ref{fig:train_symb_traj}). In the first two epochs (ep0, ep1), the number of symbols matches the minimum number of predicates needed (6 skills, each with a precondition and an effect, \(6 \times 2 = 12\)). This suggests that the collected experiences do not yet enable partitioning. Then, as the robot explores the environment, the partitioning emerges and evolves as the predicates change. The training duration was likely insufficient to reach a plateau in the number of symbols which would reveal the complete symbol trajectory for learning in a static environment.
+
+The mapping between skills and symbols demonstrates limited symbol reusability and causality between skills (Fig.~\ref{fig:train_skillXsymb} and Fig.~\ref{fig:train_graph}). The skills yield symbols needed later in the task. However, insufficient learning resulted in numerous empty and missing forward edges, consequently making task completion impossible. Success rate calculated as fraction of completed tests do not illustrate properly how the model reaches for success.
+
+Despite these limitations, the symbols resulting from this training appear meaningful (App. \ref{app:symbols}), as they can be described in natural language and evaluated as relevant to a given skill. However, successful task completion will only be possible once the identified limitations are overcome.
+
 \subsubsection*{Symbol Abstraction Algorithm}
+\todo{START HERE}
 
 \subsubsection*{Hyperparameters}
 
 \subsection{Future Directions}
+
+Despite not achieving expected results, the framework seems promising. 
