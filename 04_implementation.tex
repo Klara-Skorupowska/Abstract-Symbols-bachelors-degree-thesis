@@ -4,15 +4,17 @@
 Algorithm is implemented in Python using PyBullet simulation. The program keeps the simulation and the logic completely separated. 
 This way the simulation keeps the realism of a robot operating within the real environment. The program consists of three main modules: simulation, agent and supervisor. 
 Each module is run in separate thread, mimicking the ROS nodes.
-Modules communicate through the bus,  using services and broadcasting.  \\
+Modules communicate through the bus,  using services and broadcasting.
+
 Simulation module generate the environment and control physics. 
-Supervisor module has the knowledge about the simulation and the robot. It knows absolute position of the robot in the room as well as currently executed skill.\\
-Agent module has implementations of operating logic, abstracting symbols, updating predicates, and low-level skills. \\
+Supervisor module has the knowledge about the simulation and the robot. It knows absolute position of the robot in the room as well as currently executed skill.
+Agent module has implementations of operating logic, abstracting symbols, updating predicates, and low-level skills. 
+
 \checkthis{Is it ok, or necessary, to add this?}
 This chapter provides an overview of the system architecture and the methods employed in the implementation. The full source code repository is available online \parencite{skorupowska_symbols}.
 
 \subsection{Environment}
-A robot is a simplified version of e-Puck 2, shown on figure \ref{fig:sim:robot}). It resembles its shape and have the same set of sensors and actuators. 
+The robot is a simplified version of e-Puck 2, shown on Figure \ref{fig:sim:robot}. It resembles its shape and have the same set of sensors and actuators. 
 
 The actuators are two differential wheels, which enables the robot to move non-holonomically. The sensors are: 8 LIDARs with range from 0 to 10 cm and an RGB camera with matrix of \(120 \times 160\) pixels.
 
@@ -42,48 +44,6 @@ The supervisor has knowledge beyond perception of the robot and can modulate bot
 The main task of a supervisor in the learning process is checking if a skill was executed successfully. 
 This is, in some sense, similar to what is being learned, but it is formulated in terms of the outsider. The outsider can have different sensors or simply different point of reference. For example, the supervisor knows in which room the robot is, the robot does not. If a skill demands being in a second room, supervisor checks this condition and the agent learns to represent it in its own perceptual space as seeing the color blue.
 
-\subsection{Task}
-Emergence of symbols is task-specific as symbols depends on skills available in skill set and the goal. In this implementation the task is trivial for a human: find a yellow post in two room arena. As can be seen on figure \ref{fig:sim:arena}, the arena is very simple. This implementation test the framework on utmost simple setting.
-
-Table \ref{tab:skills} shows the skills in skill set, as well as their safety measures known by the Supervisor. Zones considered by Supervisor are shown on figure \ref{fig:sim:zones}. Besides shown limitations, each skill has a simple obstacle avoidance mechanism.
-\begin{table}[htbp]
-    \centering
-    \caption{Overview of learned skills, their descriptions, and initial and final conditions checked by the Supervisor.}
-    \label{tab:skills}
-    \adjustbox{max width=\textwidth, max totalheight=0.85\textheight, keepaspectratio}
-    {
-        \begin{tabularx}{\textwidth}{@{}
-            l 
-            >{\hsize=1.7\hsize\raggedright\arraybackslash}X 
-            >{\hsize=0.65\hsize\raggedright\arraybackslash}X 
-            >{\hsize=0.65\hsize\raggedright\arraybackslash}X
-          @{}}
-            \toprule
-            \textbf{Skill Name} & \textbf{Behavior} & \textbf{Initial} & \textbf{Final} \\
-            \midrule
-            \texttt{find\_door} & rotating until green is in the center of vision & none & facing the door \\
-            \midrule
-            \texttt{approach\_door} & approaching the green object while keeping it centered; stops within given distance & facing the door & facing the door, at given distance \\
-            \midrule
-            \texttt{open\_door} & going through the door by pushing them open, stops by leaving a door zone & facing the door, within a door zone & outside a door zone, in the second room \\
-            \midrule
-            \texttt{find\_goal} & rotating until yellow is in the center of vision & none & facing the goal \\
-            \midrule
-            \texttt{approach\_goal} & approaching the yellow object while keeping it centered; stops within given distance & facing the goal, in the second room & facing the goal, at given distance, within a goal zone \\
-            \midrule
-            \texttt{finish} & none & in a goal zone, facing the goal & none \\
-            \bottomrule
-        \end{tabularx}
-    }
-\end{table}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\textwidth, height=0.85\textheight, keepaspectratio]{pictures/przeddrzwi.png}
-    \caption{View on the ongoing simulation. Supervisor enforced zones visible around door and goal. Zones are not visible for the robot.} 
-    \label{fig:sim:zones}
-\end{figure}
-
 \subsection{Agent}
 This module contains the main logic loop, predicates architecture and low-level skills implementations.
 
@@ -100,8 +60,15 @@ Symbols and predicates are saved as GNG objects in a \textit{Brain} structure. O
     \label{fig:brainupdate}
 \end{figure}
 
+\subsubsection*{Symbol Abstraction}
+The implementation follows the theoretical formulation in Chapter~\ref{chapter:idea:abstract}. It performs symbol abstraction directly on Growing Neural Gas (GNG) predicates rather than on raw sets of experiences. This representation replaces the need to intersect all recorded experiences (Eqs.~\ref{eq:pred_init} and~\ref{eq:pred_eff}). 
+
+Next, to find the differences between both predicates (Eqs.~\ref{eq:sym_init} and~\ref{eq:sym_eff}), predicate subtraction is performed by deleting GNG nodes that fall within the Voronoi cells of the subtracted predicate. Obtaining the initial precondition and effect predicates and subtracting them are performed within the GNG predicates of each individual skill.
+
+Partitioning (Eq.~\ref{eq:partition}) then proceeds by ordering all predicates from largest to smallest cardinality and iteratively projecting and subtracting smaller predicates from larger ones. Here, cardinality is defined as a two-dimensional vector containing the number of nodes and the sum of the Voronoi cell radii. During partitioning, a symbol can be replaced by its intersection with a smaller one and both relative set differences, or merged with an equivalent one. The intersection is calculated by merging the nodes from both predicates that are active in the other, while the differences are calculated as described above. Equivalent symbols of matching cardinality are merged by adding non-redundant nodes. Two predicates are considered equivalent if their Jaccard index exceeds a chosen overlap ratio; this index is estimated by sampling random test points within the predicates' bounding boxes and evaluating how many points activate each predicate. Crucially, every merge or replacement preserves the skill-symbol mapping of the original predicates, thereby yielding a complete mapping between the learned symbols and skills.
+
 \subsubsection*{Hyperparameters}
-Learning process is dictated by hyperparameters of GNG and symbol abstracting process. Table \ref{tab:hyperparam} presents them and briefly describes their influence on resulting symbols. Each hyperparameter affect level of generalization of the symbols, computational time, and adaptations to dynamic environment. The default values for them were chosen arbitrary based on a problem dimentionality, the learning method and a given environment.
+The learning process is governed by the hyperparameters of both GNG and the symbol abstraction process. Table \ref{tab:hyperparam} lists these hyperparameters and briefly describes their role in the algorithm and theoretical influence on the resulting symbols. Each hyperparameter affects the level of symbol generalization, computational time, and adaptation to a dynamic environment. Their default values were chosen arbitrarily based on problem dimensionality, the learning method, and the given environment.
 
 \begin{xltabular}{\textwidth}{@{} l l X @{}}
     % --- 1. Header on the FIRST page ---
@@ -149,7 +116,7 @@ Learning process is dictated by hyperparameters of GNG and symbol abstracting pr
     \texttt{radii\_factor} & $0.85$ & For calculating activation radius of a Voronoi cell around a prototype node. Calculated radius is a \textit{radii\_factor} of a distance to the nearest neighbour. \\
 \end{xltabular}
 
-\subsubsection*{Visual Preprocessing}
+\subsubsection*{Visual Processing}
 The separation between agent and the simulation is reinforced by using virtual actuators and sensors. Each virtual element communicates through the bus with its real counterpart. This way it is possible to move the logic from simulation to real robot without the need to decouple the two.
 
 The preprocessing described in chapter \ref{chapter:idea:visuals} is done within virtual sensors. The flow of this process is shown on figure \ref{fig:flow_preprocess}. A virtual camera sensor receives an RGB pixel matrix (160x120) from real camera sensor. Then, the matrix is partitioned into 20x20 cell grid with 10x10 center. For each cell normalized mean RGB and center-surround contrast is extracted. The activation for on/off-center cells is based on global threshold from previous frame. Finally, the global threshold  is updated, and encoded vector returned. 
@@ -165,10 +132,10 @@ The preprocessing described in chapter \ref{chapter:idea:visuals} is done within
 \end{figure}
 
 \subsubsection*{Low-level Skills}
-This implementation uses manually coded skills. The skill set is described in table \ref{tab:skills}. Each skill execution returns a boolean value marking its success or failure. Skills use virtual sensors and actuators to avoid blurring the wall between the agent and the simulation, and enable moving the code into a real robot. Communication with the Supervisor is conducted within the skill execution in order to evaluate its outcome.
+This implementation uses manually coded skills. The skill set is described in table \ref{tab:skills}. Each skill execution returns a boolean value marking its success or failure. Skills use virtual sensors and actuators to avoid blurring the wall between the agent and the simulation, and enable moving the code into a real robot. Communication with the Supervisor is conducted within the skill execution in order to evaluate its outcome. For this evaluation each skill is equipped with a set of initial and effect conditions. Additionally, disability to satisfy initial conditions stops execution early in order to ensure the safety of the robot, and shorten the learning time.  
 
 \subsubsection*{PDDL files} 
-Main goal for this project is symbol abstracting, yet to show their utility they are used in a planning task. Task is solved using Pyperplan Solver \parencite{alkhazraji2020pyperplan}. The domain file is generated after updating symbols. The problem file is generated each time the robot needs a plan. Listings \ref{lst:pddl:domain} and \ref{lst:pddl:problem} show examples of those files. As can be seen, the planner sees an environment in terms of generated symbols and given skill set.
+Main goal for this project is symbol abstracting, yet to show their utility they are used in a planning task. Task is solved using Pyperplan Solver \parencite{alkhazraji2020pyperplan}. The domain file is generated after updating symbols. The problem file is generated each time the robot needs a plan as the initial state of the robot changes continuously. Listings \ref{lst:pddl:domain} and \ref{lst:pddl:problem} show examples of those files. As can be seen, the planner sees an environment in terms of generated symbols and given skill set.
 \begin{lstlisting}[caption={Domain definition in PDDL}, label={lst:pddl:domain}]
 (define (domain robot_domain)
   (:requirements :strips)
@@ -230,3 +197,46 @@ Main goal for this project is symbol abstracting, yet to show their utility they
   )
 )
 \end{lstlisting}
+
+\subsection{Task}
+Emergence of symbols is task-specific as symbols depends on skills available in skill set and the goal. In this implementation the task is trivial for a human: find a yellow post in two room arena. As can be seen on figure \ref{fig:sim:arena}, the arena is very simple. This implementation test the framework on utmost simple setting.
+
+Table \ref{tab:skills} shows the skills in skill set, as well as their safety measures known by the Supervisor. Zones considered by Supervisor are shown on figure \ref{fig:sim:zones}. Besides shown limitations, each skill has a simple obstacle avoidance mechanism.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Overview of skills, their descriptions, and initial and final conditions checked by the Supervisor.}
+    \label{tab:skills}
+    \adjustbox{max width=\textwidth, max totalheight=0.85\textheight, keepaspectratio}
+    {
+        \begin{tabularx}{\textwidth}{@{}
+            l 
+            >{\hsize=1.7\hsize\raggedright\arraybackslash}X 
+            >{\hsize=0.65\hsize\raggedright\arraybackslash}X 
+            >{\hsize=0.65\hsize\raggedright\arraybackslash}X
+          @{}}
+            \toprule
+            \textbf{Skill Name} & \textbf{Behavior} & \textbf{Initial} & \textbf{Final} \\
+            \midrule
+            \texttt{find\_door} & rotating until green is in the center of vision & none & facing the door \\
+            \midrule
+            \texttt{approach\_door} & approaching the green object while keeping it centered; stops within given distance & facing the door & facing the door, at given distance \\
+            \midrule
+            \texttt{open\_door} & going through the door by pushing them open, stops by leaving a door zone & facing the door, within a door zone & outside a door zone, in the second room \\
+            \midrule
+            \texttt{find\_goal} & rotating until yellow is in the center of vision & none & facing the goal \\
+            \midrule
+            \texttt{approach\_goal} & approaching the yellow object while keeping it centered; stops within given distance & facing the goal, in the second room & facing the goal, at given distance, within a goal zone \\
+            \midrule
+            \texttt{finish} & none & in a goal zone, facing the goal & none \\
+            \bottomrule
+        \end{tabularx}
+    }
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.85\textheight, keepaspectratio]{pictures/przeddrzwi.png}
+    \caption{View on the ongoing simulation. Supervisor enforced zones visible around door and goal. Zones are not visible for the robot.} 
+    \label{fig:sim:zones}
+\end{figure}
