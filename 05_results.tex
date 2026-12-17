@@ -106,7 +106,30 @@ Figure \ref{fig:exp00_exp10_matrices} compares the skill-symbol matrices obtaine
 
 \end{xltabular}
 
-\todo{START HERE} The graphs from the table and how to read them.
+To evaluate the theoretical influence of the hyperparameters, sensitivity graphs were prepared for the learning slope, total number of symbols, and run time. These plots illustrate both the direction and monotonicity of each parameter's effect. Every graph displays all nine hyperparameters normalized relative to their default values rather than as absolute measurements. For each hyperparameter, a lower and a higher value relative to the default were tested and connected by a dotted line. A line crossing the default baseline indicates a monotonic influence, while its distance from the default point reflects the linearity of the relationship. Due to the sparse sampling, these results are indicative rather than statistically conclusive.
+
+Figure~\ref{fig:params_slope} presents the learning slopes, where all parameters except \text{max\_nodes} exhibit a positive influence. Figure~\ref{fig:params_symbols} displays the total number of symbols; here, the default configuration achieves the highest value, \text{min\_nodes} exerts the strongest negative influence, and \text{precision} shows the most pronounced positive trend. Finally, Figure~\ref{fig:params_time} illustrates the run time, in which \text{max\_nodes} is the only parameter with a monotonic negative effect.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth, keepaspectratio]{pictures/param_sensitivity_learning_slope.png}
+    \caption{Relative learning slope across experiments. All hyperparameters show a monotonic, nonlinear effect; only \text{max\_nodes} has a negative influence, while the rest are positive.}
+    \label{fig:params_slope}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth, keepaspectratio]{pictures/param_sensitivity_no_symbols.png}
+    \caption{Relative total number of symbols across experiments. All relationships are non-monotonic and nonlinear, with the default configuration yielding the highest value.}
+    \label{fig:params_symbols}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth, keepaspectratio]{pictures/param_sensitivity_run_time.png}
+    \caption{Relative run time across experiments. Only \text{max\_nodes} shows a monotonic (negative) effect.}
+    \label{fig:params_time}
+\end{figure}
 
 \begin{figure}[htbp]
     \centering
